@@ -1,0 +1,4 @@
+https://github.com/amcclosky/pstack ea4d0acacd9d2ed5c52b734db7dd4d2d0a97dbd3
+https://github.com/obra/superpowers 522986dabe61efd8bee711a6ffe30df679cf6195
+https://github.com/nicobailon/visual-explainer 916b21212eac7ed002d00ef5dd12695099775521
+Some bundled skill files are modified from these commits.

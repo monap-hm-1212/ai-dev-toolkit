@@ -14,8 +14,8 @@ bash start.sh copilot review
 | Mode | Available tools |
 | --- | --- |
 | `review` (default) | Read and search files |
-| `html` | Same tools as `dev`, for HTML pages with `visual-explainer` (rendering needs Node.js) |
-| `dev` | Edit files, run shell commands, and use skills |
+| `html` | Edit files, run shell commands, and use skills, for HTML pages with `visual-explainer` (rendering needs Node.js) |
+| `dev` | Edit files, run shell commands, use skills, and start subagents |
 
 ## Parallel review
 
@@ -56,6 +56,8 @@ Run `bash /path/to/ai-dev-toolkit/add-skills.sh` from another project root to in
 | `systematic-debugging` | Find the root cause of a bug or test failure before fixing it | automatic or `/name` | superpowers |
 | `test-driven-development` | Write a failing test before implementing a feature or fix | automatic or `/name` | superpowers |
 | `verification-before-completion` | Run checks and read the output before claiming work is done | automatic or `/name` | superpowers |
+| `writing-plans` | Write a step-by-step plan before a multi-step task | automatic or `/name` | superpowers |
+| `requesting-code-review` | Ask a fresh reviewer to check finished work | automatic or `/name` | superpowers |
 | `how` | Explain how a part of a codebase works | `/name` only | pstack |
 | `benchmark-checklist` | Vet a performance measurement before reporting it | `/name` only | pstack |
 | `principle-explain-the-number` | Find what limits a measured number before trusting it | `/name` only | pstack |
@@ -65,6 +67,8 @@ Run `bash /path/to/ai-dev-toolkit/add-skills.sh` from another project root to in
 | `data-viewer-ux` | Design and test interactive HTML data viewers | automatic or `/name` | this toolkit (draft) |
 | `gpu-profiling` | Time and profile PyTorch, JAX, and CUDA code | automatic or `/name` | this toolkit (draft) |
 | `slurm-jobs` | Write, submit, and debug Slurm jobs, with approval before submitting or canceling | automatic or `/name` | this toolkit (draft) |
+| `research-survey` | Search and read papers and research code without leaking confidential details; check evidence and licenses | automatic or `/name` | this toolkit (draft) |
+| `token-efficiency` | Keep context small with large files, logs, results, and long loops | automatic or `/name` | this toolkit (draft) |
 
 Automatic means the agent can load the skill when the task matches. Replace `name` with the skill name, for example `/how`.
 
@@ -79,7 +83,7 @@ Copies of these projects are included in this repository, so installation downlo
 | Project | Included | License |
 | --- | --- | --- |
 | [pstack](https://github.com/amcclosky/pstack) (`ea4d0ac`) | `how`, `benchmark-checklist`, `principle-explain-the-number` | [MIT](licenses/pstack), Lauren Tan |
-| [superpowers](https://github.com/obra/superpowers) (`522986d`) | `systematic-debugging`, `test-driven-development`, `verification-before-completion` | [MIT](licenses/superpowers), Jesse Vincent |
+| [superpowers](https://github.com/obra/superpowers) (`522986d`) | `systematic-debugging`, `test-driven-development`, `verification-before-completion`, `writing-plans`, `requesting-code-review` | [MIT](licenses/superpowers), Jesse Vincent |
 | [visual-explainer](https://github.com/nicobailon/visual-explainer) (`916b212`) | `visual-explainer` | [MIT](licenses/visual-explainer), Nico Bailon |
 | [Pele](https://github.com/obsidianmd/pele) 1.6.0 | Bundled in `visual-explainer` | [MIT](.claude/skills/visual-explainer/kit/vendor/PELE-LICENSE), kepano |
 | [Lucide](https://lucide.dev) 1.14.0 | One icon, used with Pele | [ISC](.claude/skills/visual-explainer/kit/vendor/PELE-LICENSE), Lucide Icons and Contributors |

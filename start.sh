@@ -8,7 +8,7 @@ case "$cli" in claude|copilot) ;; *) echo 'claude | copilot' >&2; exit 2;; esac
 case "$mode" in
  review) a=Read,Glob,Grep; b=view,glob,grep;;
  html) a=Read,Glob,Grep,Write,Edit,Bash,Skill; b=view,glob,grep,create,edit,apply_patch,bash,skill;;
- dev) a=Read,Glob,Grep,Write,Edit,Bash,Skill; b=view,glob,grep,create,edit,apply_patch,bash,skill;;
+ dev) a=Read,Glob,Grep,Write,Edit,Bash,Skill,Agent; b=view,glob,grep,create,edit,apply_patch,bash,skill,task;;
  parallel) ;;
  *) echo 'review | html | dev | parallel --send' >&2; exit 2;;
 esac

@@ -1,0 +1,61 @@
+{
+  "tasks": [
+    {
+      "id": "label-a",
+      "split": "evolution",
+      "category": "err-8ecb27008881dd95",
+      "input": " A ",
+      "expected": "A"
+    },
+    {
+      "id": "label-b",
+      "split": "validation",
+      "category": "err-8ecb27008881dd95",
+      "input": " B ",
+      "expected": "B"
+    },
+    {
+      "id": "clean-b",
+      "split": "validation",
+      "category": "clean",
+      "input": "B",
+      "expected": "B"
+    },
+    {
+      "id": "label-c",
+      "split": "test",
+      "category": "err-8ecb27008881dd95",
+      "input": " C ",
+      "expected": "C"
+    },
+    {
+      "id": "clean-c",
+      "split": "test",
+      "category": "clean",
+      "input": "C",
+      "expected": "C"
+    }
+  ],
+  "runner": "runner.py",
+  "evaluator": "score.py",
+  "actions": {
+    "copy": "copy",
+    "strip": "strip"
+  },
+  "model": {
+    "name": "fixture",
+    "temperature": 0
+  },
+  "context_fields": [
+    "workflow"
+  ],
+  "model_fields": [
+    "temperature"
+  ],
+  "redact": [],
+  "repeats": 2,
+  "max_executions": 8,
+  "timeout_seconds": 5,
+  "total_seconds": 60,
+  "min_score": 1
+}

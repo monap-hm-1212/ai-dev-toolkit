@@ -1,0 +1,1 @@
+{"type":"assistant","message":{"content":[{"type":"tool_use","id":"local-1","name":"copy","input":{"value":" A "}}]}}

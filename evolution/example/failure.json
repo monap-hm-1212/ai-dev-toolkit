@@ -1,0 +1,9 @@
+{
+  "task": "label-a",
+  "context": {"workflow": "label export"},
+  "model": {"name": "fixture", "temperature": 0},
+  "skills": {},
+  "rules": [],
+  "evaluation": {"passed": false, "cause": "Surrounding whitespace survived"},
+  "feedback": {"correction": "Strip surrounding whitespace before returning the label."}
+}

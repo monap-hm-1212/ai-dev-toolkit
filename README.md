@@ -76,6 +76,10 @@ The skills marked draft have not yet been tried on real work: no real simulation
 
 `visual-explainer` needs Node.js to render pages. Its page check also needs `playwright-core` and Chrome or Chromium; video export also needs `ffmpeg`.
 
+## Skill evolution
+
+Use the [skill evolution CLI](evolution/README.md) to import Claude Code or Codex execution evidence, propose category-scoped rule changes, run controlled experiments, and review adoption or rollback. An offline example and tests are included.
+
 ## Third-party software
 
 Copies of these projects are included in this repository, so installation downloads nothing from them. Some skill files are modified.

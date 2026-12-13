@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Execution record v1",
+  "type": "object",
+  "required": [
+    "schema",
+    "provider",
+    "task",
+    "split",
+    "context",
+    "model",
+    "skills",
+    "rules",
+    "actions",
+    "evaluation",
+    "feedback"
+  ],
+  "properties": {
+    "schema": {
+      "const": 1
+    },
+    "provider": {
+      "enum": [
+        "claude-code",
+        "codex",
+        "normalized"
+      ]
+    },
+    "task": {
+      "type": "string"
+    },
+    "split": {
+      "const": "evolution"
+    },
+    "context": {
+      "type": "object"
+    },
+    "model": {
+      "type": "object",
+      "required": [
+        "name"
+      ]
+    },
+    "skills": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "evaluation": {
+      "type": "object",
+      "required": [
+        "passed"
+      ],
+      "properties": {
+        "passed": {
+          "type": "boolean"
+        },
+        "check": {
+          "type": "string"
+        },
+        "cause": {
+          "type": "string"
+        },
+        "correction": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "feedback": {
+      "type": "object",
+      "properties": {
+        "cause": {
+          "type": "string"
+        },
+        "correction": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

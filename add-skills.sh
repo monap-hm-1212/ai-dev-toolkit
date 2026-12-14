@@ -2,19 +2,27 @@
 set -euo pipefail
 umask 077
 dir=$(cd -- "$(dirname -- "$0")" && pwd -P)
-[[ ! -L .claude ]] || { echo '.claude is a symlink' >&2; exit 1; }
-[[ ! -L .claude/skills ]] || { echo '.claude/skills is a symlink' >&2; exit 1; }
-mkdir -p .claude/skills
+case ${1:-claude} in
+  claude) root=.claude ;;
+  codex) root=.agents ;;
+  copilot) root=.github ;;
+  *) echo 'Usage: add-skills.sh [claude|codex|copilot]' >&2; exit 2 ;;
+esac
+(( $# <= 1 )) || exit 2
+for path in "$root" "$root/skills"; do
+  [[ ! -L "$path" ]] || { echo "Refusing symlink: $path" >&2; exit 1; }
+done
+mkdir -p "$root/skills"
 for src in "$dir"/.claude/skills/*/; do
   src=${src%/}
-  dest=.claude/skills/${src##*/}
+  dest=$root/skills/${src##*/}
   if [[ -e "$dest" || -L "$dest" ]]; then
-    echo "既存の $dest は変更せずスキップ"
+    echo "Skipping existing $dest"
   else
     cp -R "$src" "$dest"
   fi
 done
-licenses=.claude/ai-dev-toolkit-licenses
+licenses=$root/ai-dev-toolkit-licenses
 if [[ ! -e "$licenses" && ! -L "$licenses" ]]; then
   mkdir "$licenses"
   cp -R "$dir/licenses/." "$licenses/"

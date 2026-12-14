@@ -1,0 +1,99 @@
+{
+  "scope": "Optional upstream CLI source. Dependencies, bundled third-party assets, plugins and external services require separate review. No CLI is redistributed.",
+  "obligations": {
+    "MIT": "Retain copyright and permission notices in copies or substantial portions.",
+    "Apache-2.0": "Distribute the license, retain applicable notices, identify modified files and reproduce applicable NOTICE attribution."
+  },
+  "tools": [
+    {
+      "tool": "ast-grep",
+      "source": "https://github.com/ast-grep/ast-grep",
+      "version": "0.51.4",
+      "revision": "b4e26d34ab208745f5af446b287c6939d6c59b9c",
+      "license": "MIT",
+      "license_files": [
+        {
+          "url": "https://github.com/ast-grep/ast-grep/blob/b4e26d34ab208745f5af446b287c6939d6c59b9c/LICENSE",
+          "sha256": "81471889c77b2161a3e4dcdb1b2e6ca382e485766132d92d5fe1d7497e7dd2d9"
+        }
+      ]
+    },
+    {
+      "tool": "dvc",
+      "source": "https://github.com/iterative/dvc",
+      "version": "3.67.1",
+      "revision": "356dfa03278058b02df42124f243c2c345329dae",
+      "license": "Apache-2.0",
+      "license_files": [
+        {
+          "url": "https://github.com/iterative/dvc/blob/356dfa03278058b02df42124f243c2c345329dae/LICENSE",
+          "sha256": "e817a2cc039b0cf9902431510648773913ccc942dc01a07697cd6f88cf479e15"
+        }
+      ]
+    },
+    {
+      "tool": "grant",
+      "source": "https://github.com/anchore/grant",
+      "version": "v0.8.0",
+      "revision": "4ee1dddc6f0d585d7a2dd47a650eb623d9d417a0",
+      "license": "Apache-2.0",
+      "license_files": [
+        {
+          "url": "https://github.com/anchore/grant/blob/4ee1dddc6f0d585d7a2dd47a650eb623d9d417a0/LICENSE",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        }
+      ]
+    },
+    {
+      "tool": "promptfoo",
+      "source": "https://github.com/promptfoo/promptfoo",
+      "version": "0.128.0",
+      "revision": "b6605ddad940b7768fcfae9a18258ca550fbaf2a",
+      "license": "MIT",
+      "license_files": [
+        {
+          "url": "https://github.com/promptfoo/promptfoo/blob/b6605ddad940b7768fcfae9a18258ca550fbaf2a/LICENSE",
+          "sha256": "bf813686553f451e1b833fbd827488aee49b60b189626915bf3108d10b754e44"
+        },
+        {
+          "url": "https://github.com/promptfoo/promptfoo/blob/b6605ddad940b7768fcfae9a18258ca550fbaf2a/plugins/promptfoo/skills/promptfoo-provider-setup/scripts/vendor/LICENSE",
+          "sha256": "a07bc24468b9654ce76a547d47a2db282d07733b715db4c73a98bd63961f9550"
+        },
+        {
+          "url": "https://github.com/promptfoo/promptfoo/blob/b6605ddad940b7768fcfae9a18258ca550fbaf2a/src/redteam/providers/crescendo/LICENSE",
+          "sha256": "a8e32e4e9836840a41f2eba50ba4fc4f5ac92f98f4237fce95de592516194e12"
+        },
+        {
+          "url": "https://github.com/promptfoo/promptfoo/blob/b6605ddad940b7768fcfae9a18258ca550fbaf2a/vendor/rimraf-compat/LICENSE",
+          "sha256": "bf813686553f451e1b833fbd827488aee49b60b189626915bf3108d10b754e44"
+        }
+      ]
+    },
+    {
+      "tool": "pyperf",
+      "source": "https://github.com/psf/pyperf",
+      "version": "2.11.0",
+      "revision": "bb4d86e667d207d3236765a4009e7c11dd428508",
+      "license": "MIT",
+      "license_files": [
+        {
+          "url": "https://github.com/psf/pyperf/blob/bb4d86e667d207d3236765a4009e7c11dd428508/COPYING",
+          "sha256": "64ccf157f932c37cb42296a7ca86d8bf111d9a7578eada257992290a2f4c165f"
+        }
+      ]
+    },
+    {
+      "tool": "syft",
+      "source": "https://github.com/anchore/syft",
+      "version": "v1.57.2",
+      "revision": "1a72047fd46c72e0a12ee77e24b23d2316753d08",
+      "license": "Apache-2.0",
+      "license_files": [
+        {
+          "url": "https://github.com/anchore/syft/blob/1a72047fd46c72e0a12ee77e24b23d2316753d08/LICENSE",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        }
+      ]
+    }
+  ]
+}

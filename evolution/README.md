@@ -22,6 +22,8 @@ python3 evolve.py PROJECT rollback PROPOSAL
 
 Both mutations display the change and require the operator to type the action and exact proposal ID at the controlling terminal. SQLite commits the version and audit entry together. Rollback restores the latest active adoption first. The audit is local history under the workstation user's control. For independent approval or tamper resistance, put the registry under a separately administered account.
 
+See the [optional Promptfoo example](../tools/README.md#offline-skill-evaluation) to compare the validation fixture in a second local backend.
+
 ## Configure a project
 
 Copy [the example](example/project.json) and its two worker scripts. Put only approved, public configuration in the project file. A project is one experiment with fixed task IDs, inputs, and split assignments. Create a new directory for a revised dataset. Choose distinct cases and check for semantic duplicates when preparing splits. Evolution supplies evidence, validation guides selection, and test is a final check for a frozen candidate. A completed held-out evaluation is recorded once per proposal. Reusing its findings to tune later candidates requires fresh test data.

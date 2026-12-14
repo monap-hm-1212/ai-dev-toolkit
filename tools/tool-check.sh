@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -eu
 here=$(cd -- "$(dirname -- "$0")" && pwd -P)
-python3 - "$here/../licenses/tools-manifest.json" "$@" <<'PY'
+python3 -I - "$here/../licenses/tools-manifest.json" "$@" <<'PY'
 import json
 import shutil
 import sys

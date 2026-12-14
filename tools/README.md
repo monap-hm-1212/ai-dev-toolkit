@@ -30,7 +30,7 @@ The CUDA example parses host-side runtime calls using the C++ grammar. Kernel la
 
 ## Offline skill evaluation
 
-Run `bash evolution/promptfoo/demo.sh > results.json` from the toolkit. The sandbox needs a system installation of Promptfoo and its Node and Python runtimes. The fixed provider calls the existing synthetic runner with the original or corrected instruction. Both arms use the same validation cases, exact-string assertions and repeat count from the evolution example. Inspect the per-case results. The baseline is expected to fail the padded label and Promptfoo returns 100 for failed assertions. Operational failures must also be investigated. Use the [evolution CLI](../evolution/README.md) for paired governance trials, held-out tests, ablation and adoption.
+Run `bash evolution/promptfoo/demo.sh > results.json` from the toolkit. The sandbox needs a system installation of Promptfoo and its Node and Python runtimes. The fixed provider calls the existing synthetic runner with the original or corrected instruction. Both arms use the same validation cases, exact JSON assertions and repeat count from the evolution example. Inspect the per-case results. The baseline is expected to fail the padded label and Promptfoo returns 100 for failed assertions. Operational failures must also be investigated. Use the [evolution CLI](../evolution/README.md) for paired governance trials, held-out tests, ablation and adoption.
 
 The wrapper stages only public fixture files, disables caching, sharing, telemetry and updates, and runs without network access. External evaluation requires separate explicit approval for the provider, inputs and cost before any call.
 

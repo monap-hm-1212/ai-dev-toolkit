@@ -9,7 +9,7 @@ policy=$(realpath -e -- "${3:-$here/license-policy.yaml}")
 [[ -d $target && $target != / && $target != "$HOME" && $report != "$target" && $report != "$target/"* ]] || { echo 'Use a project directory and a new report directory outside it.' >&2; exit 2; }
 mkdir -- "$report"
 # The sandbox exposes only system-installed tools, /work and temporary storage.
-(cd "$target" && bash "$here/../sandbox.sh" env SYFT_CHECK_FOR_APP_UPDATE=false syft scan dir:/work -o syft-json) > "$report/sbom.json" || { echo 'Syft scan failed. Check sandbox support and the system Syft installation.' >&2; exit 1; }
+(cd "$target" && bash "$here/../sandbox.sh" env SYFT_CHECK_FOR_APP_UPDATE=false sh -ec 'cd /tmp && exec syft scan dir:/work -o syft-json') > "$report/sbom.json" || { echo 'Syft scan failed. Check sandbox support and the system Syft installation.' >&2; exit 1; }
 cp -- "$policy" "$report/policy.yaml"
 rc=0
 python3 "$here/license-report.py" "$report/sbom.json" "$report/policy.yaml" > "$report/review.json" || rc=1

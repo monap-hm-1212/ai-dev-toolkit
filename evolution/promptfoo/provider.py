@@ -19,4 +19,4 @@ def call_api(prompt, options, context):
         request = {"input": context["vars"]["sample"], "rules": rules}
         Path(work, "request.json").write_text(json.dumps(request))
         result = subprocess.check_output([sys.executable, "-I", HERE / "runner.py"], cwd=work)
-    return {"output": json.loads(result)["answer"]}
+    return {"output": json.dumps({"answer": json.loads(result)["answer"]})}

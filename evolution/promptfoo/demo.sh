@@ -12,7 +12,7 @@ from pathlib import Path
 
 project = json.loads(Path("project.json").read_text())
 cases = [{"description": t["id"], "vars": {"sample": t["input"]},
-          "assert": [{"type": "equals", "value": t["expected"]}]}
+          "assert": [{"type": "equals", "value": {"answer": t["expected"]}}]}
          for t in project["tasks"] if t["split"] == "validation"]
 config = {"prompts": ["baseline", "candidate"], "providers": ["file://provider.py"],
           "tests": cases, "sharing": False, "evaluateOptions": {"repeat": project["repeats"]}}

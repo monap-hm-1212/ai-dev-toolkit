@@ -10,7 +10,7 @@ From the toolkit checkout, run the following with a local project directory and 
 bash tools/license-audit.sh ./sample-project ../audit-results
 ```
 
-Syft and Grant must be available under the sandbox system path. Both run inside the existing offline Bubblewrap sandbox. Read `sbom.json`, `review.json` and `grant.txt` locally. A failed scan, empty inventory, missing binary, invalid policy or finding exits nonzero. Partial files may remain on failure. Pass a copy of [license-policy.yaml](license-policy.yaml) as the third argument to change the exact allowlist. Keep its JSON-compatible YAML syntax. Both required-license checks must stay enabled.
+Syft and Grant must be available in /usr/bin or /usr/local/bin inside the sandbox. Both run inside the existing offline Bubblewrap sandbox. Read `sbom.json`, `review.json` and `grant.txt` locally. A failed scan, empty inventory, missing binary, invalid policy or finding exits nonzero. Partial files may remain on failure. Pass a copy of [license-policy.yaml](license-policy.yaml) as the third argument to change the exact allowlist. Keep its JSON-compatible YAML syntax. Both required-license checks must stay enabled.
 
 Every detected declaration is checked, including alternatives and compound expressions. Copyleft and non-commercial signals require review even alongside an allowed declaration. Unknown, custom and other unapproved declarations also require review. Resolve exceptions against upstream text and distribution context. A package inventory can omit loose scripts, skills, assets, notices and service terms. Review those separately. A passing scan provides no legal approval.
 
@@ -54,11 +54,11 @@ git add .dvc .dvcignore .gitignore params.yaml trial.py dvc.yaml
 git commit -m "Define synthetic trial"
 git rev-parse HEAD
 dvc exp run
-dvc exp run --set-param size=16
+dvc exp run --force --set-param size=16
 dvc exp show
 ```
 
-DVC records parameter changes and metrics against the Git baseline and stores output contents in the local cache. Preserve the cache and experiment refs for replay. For Slurm, use a distinct checkout and output directory per concurrent job, record the Git SHA, Slurm job ID and runtime environment, and collect metrics after completion. Follow the existing slurm-jobs skill for submission approval. No remote or upload is needed.
+The sample forces the second run so its metric and artifact are regenerated. Verify that the two experiments report counts of 8 and 16. DVC records parameter changes and metrics against the Git baseline and stores output contents in the local cache. Preserve the cache and experiment refs for replay. For Slurm, use a distinct checkout and output directory per concurrent job, record the Git SHA, Slurm job ID and runtime environment, and collect metrics after completion. Follow the existing slurm-jobs skill for submission approval. No remote or upload is needed.
 
 ## CPU performance comparison
 
@@ -71,3 +71,7 @@ python3 -m pyperf compare_to baseline.json candidate.json --table
 ```
 
 Retain raw results, Git revisions, interpreter version and CPU metadata. Use the benchmark-checklist skill to assess variability. CUDA launches can return before device work completes. Follow gpu-profiling for synchronized end-to-end timings or device events before reporting GPU speedups.
+
+## Verify integrations
+
+Run `python3 -B -m unittest discover -s tools -v` from the checkout. Set `TOOLKIT_TEST_OFFLINE_CLI=1` on a Bubblewrap-capable host with the reviewed Syft, Grant and Promptfoo installations to exercise real SBOM policies and the eight offline evaluation results. The structural search test uses ast-grep when present on PATH.

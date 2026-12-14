@@ -76,6 +76,12 @@ The skills marked draft have not yet been tried on real work: no real simulation
 
 `visual-explainer` needs Node.js to render pages. Its page check also needs `playwright-core` and Chrome or Chromium; video export also needs `ffmpeg`.
 
+## Optional development tools
+
+Use `bash /path/to/ai-dev-toolkit/add-skills.sh claude`, `codex` or `copilot` from the destination project. The corresponding project directories are `.claude/skills`, `.agents/skills` and `.github/skills`. The default is Claude. All three use the same source skills. Keep the toolkit checkout available for scripts referenced by installed skills.
+
+The [optional tool guide](tools/README.md) covers oss-license-audit, structural-code-search, agent-evaluation, experiment-tracking and performance-regression. It includes offline examples, prerequisites and failure behavior. The [tool manifest](licenses/tools-manifest.json) pins all six upstream revisions and their license evidence.
+
 ## Skill evolution
 
 Use the [skill evolution CLI](evolution/README.md) to import Claude Code or Codex execution evidence, propose category-scoped rule changes, run controlled experiments, and review adoption or rollback. An offline example and tests are included.

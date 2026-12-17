@@ -56,6 +56,7 @@ Run `bash /path/to/ai-dev-toolkit/add-skills.sh` from another project root to in
 | `systematic-debugging` | Find the root cause of a bug or test failure before fixing it | automatic or `/name` | superpowers |
 | `test-driven-development` | Write a failing test before implementing a feature or fix | automatic or `/name` | superpowers |
 | `verification-before-completion` | Run checks and read the output before claiming work is done | automatic or `/name` | superpowers |
+| `cascade` | Track dependencies, verify task outputs, and resume large projects | automatic or by name | Parcha Labs |
 | `writing-plans` | Write a step-by-step plan before a multi-step task | automatic or `/name` | superpowers |
 | `requesting-code-review` | Ask a fresh reviewer to check finished work | automatic or `/name` | superpowers |
 | `how` | Explain how a part of a codebase works | `/name` only | pstack |
@@ -76,6 +77,12 @@ The skills marked draft have not yet been tried on real work: no real simulation
 
 `visual-explainer` needs Node.js to render pages. Its page check also needs `playwright-core` and Chrome or Chromium; video export also needs `ffmpeg`.
 
+### Cascade
+
+From the target project, run `bash /path/to/ai-dev-toolkit/add-skills.sh claude` or replace `claude` with `codex`. Start a session and ask “Use Cascade to split this migration into verifiable tasks.” In a writable session, the agent records dependencies, owners, exit checks, evidence and next actions in `.cascade/<project>.md` or an existing project plan. Resume by pointing the agent to that file.
+
+The skill is Markdown only and requires no packages, administrator privileges or network access of its own. Offline execution requires a locally available agent backend. Independent tasks can run in parallel when the session permits delegation, or sequentially otherwise. On Slurm, use the existing `slurm-jobs` workflow for job submission approval.
+
 ## Optional development tools
 
 Use `bash /path/to/ai-dev-toolkit/add-skills.sh claude`, `codex` or `copilot` from the destination project. The corresponding project directories are `.claude/skills`, `.agents/skills` and `.github/skills`. The default is Claude. All three use the same source skills. Keep the toolkit checkout available for scripts referenced by installed skills.
@@ -92,6 +99,7 @@ Copies of these projects are included in this repository, so installation downlo
 
 | Project | Included | License |
 | --- | --- | --- |
+| [parcha-skills](https://github.com/Parcha-ai/parcha-skills/tree/9d6c749e9f90a3bff3aaa1cb1a9bbd6829f40b79/cascade) | Cascade skill instructions | [MIT](.claude/skills/cascade/LICENSE), Parcha Labs, Inc. |
 | [pstack](https://github.com/amcclosky/pstack) (`ea4d0ac`) | `how`, `benchmark-checklist`, `principle-explain-the-number` | [MIT](licenses/pstack), Lauren Tan |
 | [superpowers](https://github.com/obra/superpowers) (`522986d`) | `systematic-debugging`, `test-driven-development`, `verification-before-completion`, `writing-plans`, `requesting-code-review` | [MIT](licenses/superpowers), Jesse Vincent |
 | [visual-explainer](https://github.com/nicobailon/visual-explainer) (`916b212`) | `visual-explainer` | [MIT](licenses/visual-explainer), Nico Bailon |
